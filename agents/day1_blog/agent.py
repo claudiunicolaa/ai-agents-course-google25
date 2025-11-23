@@ -2,6 +2,7 @@
 
 from google.adk.agents.llm_agent import Agent
 from google.adk.agents.sequential_agent import SequentialAgent
+from google.adk.apps.app import App
 
 # Outline Agent: Creates the initial blog post outline.
 outline_agent = Agent(
@@ -39,3 +40,10 @@ blog_post_agent = SequentialAgent(
     name="BlogPipeline",
     sub_agents=[outline_agent, writer_agent, editor_agent],
 )
+
+# create app instance for adk web
+app = App(
+    root_agent=blog_post_agent,
+    name="day1_blog"
+)
+

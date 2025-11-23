@@ -3,6 +3,7 @@
 from google.adk.agents.llm_agent import Agent
 from google.adk.tools.google_search_tool import google_search
 from google.adk.tools.agent_tool import AgentTool
+from google.adk.apps.app import App
 
 # Research Agent: Its job is to use the google_search tool and present findings.
 research_agent = Agent(
@@ -34,8 +35,19 @@ research_summarize_agent = Agent(
 2. Next, after receiving the research findings, you MUST call the `SummarizerAgent` tool to create a concise summary.
 3. Finally, present the final summary clearly to the user as your response.""",
     # We wrap the sub-agents in `AgentTool` to make them callable tools for the root agent.
+    # This is the only example from day 1 where Agents are used as tools. The other examples use sub-agents.
+    # The semantic difference is:
+    #   -Tools are considered small, fast, non-reasoning tasks. It can be a Python function or a very niched LLM Agent.
+    #   -Agents are considered larger and slower than Tools and do reasoning. It can be only a LLM Agent.
     tools=[
         AgentTool(research_agent),
         AgentTool(summarizer_agent)
     ],
 )
+
+# create app instance for adk web
+app = App(
+    root_agent=research_summarize_agent,
+    name="day1_research"
+)
+

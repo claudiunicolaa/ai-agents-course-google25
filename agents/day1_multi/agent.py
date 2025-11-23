@@ -9,6 +9,7 @@ from google.adk.agents.llm_agent import Agent
 from google.adk.tools.google_search_tool import google_search
 from google.adk.agents.parallel_agent import ParallelAgent
 from google.adk.agents.sequential_agent import SequentialAgent
+from google.adk.apps.app import App
 
 # Tech Researcher: Focuses on AI and ML trends.
 tech_researcher = Agent(
@@ -71,3 +72,10 @@ multi_topic_agent = SequentialAgent(
     name="ResearchSystem",
     sub_agents=[parallel_research_team, aggregator_agent],
 )
+
+# create app instance for adk web
+app = App(
+    root_agent=multi_topic_agent,
+    name="day1_multi"
+)
+

@@ -5,6 +5,7 @@ from google.adk.agents.llm_agent import Agent
 from google.adk.tools.function_tool import FunctionTool
 from google.adk.agents.loop_agent import LoopAgent
 from google.adk.agents.sequential_agent import SequentialAgent
+from google.adk.apps.app import App
 
 # This is the function that the RefinerAgent will call to exit the loop.
 def exit_loop():
@@ -63,3 +64,10 @@ loop_workflow_agent = SequentialAgent(
     name="StoryPipeline",
     sub_agents=[initial_writer_agent, story_refinement_loop],
 )
+
+# create app instance for adk web
+app = App(
+    root_agent=loop_workflow_agent,
+    name="day1_loop"
+)
+
